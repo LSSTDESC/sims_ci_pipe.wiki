@@ -23,6 +23,7 @@ $ git clone git@github.com:jchiang87/sims_ci_pipe.git
 $ cd sims_ci_pipe
 $ setup -r .
 $ scons
+$ cd ..
 ```
 ----
 
@@ -32,7 +33,7 @@ The [make_star_grid_instcat.py](../../bin.src/make_star_grid_instcat.py) script 
 At NERSC, one can make a local copy of a Run2.1i instance catalog:
 ```
 $ tar xzf /global/projecta/projectdirs/lsst/production/DC2_ImSim/Run2.1i/instCat/00677003to00741642/00734193.tar.gz
-$ make_star_grid_instcat.py 00734193 --detectors 93 94 95
+$ make_star_grid_instcat.py 00734193/phosim_cat_734193.txt --detectors 93 94 95
 ```
 This will generate catalogs for the three listed detectors (i.e., `R22_S10`, 'R22_S11`, and `R22_S12`).  If the `--detectors` option is omitted, then catalogs covering all 189 detectors will be created.
 
