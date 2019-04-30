@@ -17,6 +17,14 @@ EUPS_PATH=$EUPS_PATH:"${LSST_SIMS}/stack/current"
 
 setup lsst_sims
 ```
+* Install and set up imSim:
+```
+$ git clone git@github.com:LSSTDESC/imSim.git
+$ cd imSim
+$ setup -r .
+$ scons
+$ cd ..
+```
 * Clone this package, set it up, and build:
 ```
 $ git clone git@github.com:jchiang87/sims_ci_pipe.git
