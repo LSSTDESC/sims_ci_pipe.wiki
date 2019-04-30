@@ -78,7 +78,7 @@ The BF kernels derived using Craig's branch are in `/global/cscratch1/sd/jchiang
 ```
 $ ln -s /global/cscratch1/sd/jchiang8/desc/dev/bf_kernels_run2.1i/C04_kernels repo/calibrations
 ```
-5. Running `processCcd.py`
+6. Running `processCcd.py`
 The `isr.doBrighterFatter` config can be used to enable or disable the correction:
 ```
 $ processCcd.py repo --rerun bf_test --id visit=734193 detector=93..94 --config isr.doBrighterFatter=True
