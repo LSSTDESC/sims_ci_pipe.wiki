@@ -6,8 +6,8 @@ These are instructions for running this code at NERSC.
 ```
 module load gcc/6.1.0
 # Use the /cvmfs distribution from IN2P3
-LSST_DISTRIB=/cvmfs/sw.lsst.eu/linux-x86_64/lsst_distrib/w_2019_17
-LSST_SIMS=/cvmfs/sw.lsst.eu/linux-x86_64/lsst_sims/sims_w_2019_17
+LSST_DISTRIB=/cvmfs/sw.lsst.eu/linux-x86_64/lsst_distrib/w_2019_23
+LSST_SIMS=/cvmfs/sw.lsst.eu/linux-x86_64/lsst_sims/sims_w_2019_23
 
 EUPS_DIR="${LSST_DISTRIB}/eups/current"
 source "${LSST_DISTRIB}/loadLSST.bash"
