@@ -65,7 +65,7 @@ The second argument can be any glob string that provides a list of `raw` image f
 
 3. Make a symlink to the Run2.1i `CALIB` folder:
 ```
-$ ln -s /global/cscratch1/sd/descdm/DC2/Run2.1i/w_2019_15/CALIB repo/CALIB
+$ ln -s /global/cscratch1/sd/descdm/DC2/Run2.1i/w_2019_19/CALIB repo/CALIB
 ```
 4. If you are using the star-grid reference catalog, it will need to be ingested into the data repo, and a configuration from the [ImageProcessingPipelines](https://github.com/LSSTDESC/ImageProcessingPipelines) repo will be required.  That package needs to be checked out to the `dc2/run2.1` branch:
 ```
@@ -80,7 +80,7 @@ $ ingestReferenceCatalog.py repo reference_catalog_v734193-i.txt --configfile Im
 ```
 5. For analyzing Run2.1i sky exposures, one just needs to symlink the Run2.1i ref_cats folder:
 ```
-$ ln -s /global/cscratch1/sd/descdm/DC2/Run2.1i/w_2019_15/ref_cats repo/ref_cats
+$ ln -s /global/cscratch1/sd/descdm/DC2/Run2.1i/w_2019_19/ref_cats repo/ref_cats
 ```
 6. Symlink the BF kernel data. The BF kernels derived using Craig's branch are in `/global/cscratch1/sd/jchiang8/desc/dev/bf_kernels_run2.1i/C04_kernels`:
 ```
