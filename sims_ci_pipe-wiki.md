@@ -51,6 +51,10 @@ $ imsim.py v479028-i_grid/phosim_cat_479028.txt --sensors "R:2,2 S:1,1" --psf At
 
 ----
 ## Running `processCcd.py` at NERSC on Run2.1i data
+0. Setup the `lsst_distrib` package for access to the full DM stack
+```
+$ setup lsst_distrib
+```
 1. Create a data repo for the DM code to use:
 ```
 $ mkdir repo
@@ -62,30 +66,30 @@ $ ingestImages.py repo fits/lsst_a*.fits
 ```
 The second argument can be any glob string that provides a list of `raw` image files.
 
-3. Make a symlink to the Run2.1i `CALIB` folder:
+3. Make a symlink to the Run2.2i `CALIB` folder:
 ```
-$ ln -s /global/cscratch1/sd/descdm/DC2/Run2.1i/w_2019_19/CALIB repo/CALIB
+$ ln -s /global/cfs/cdirs/lsst/production/DC2_ImSim/Run2.2i/desc_dm_drp/v19.0.0-v1/CALIB repo/
 ```
-4. If you are using the star-grid reference catalog, it will need to be ingested into the data repo, and a configuration from the [ImageProcessingPipelines](https://github.com/LSSTDESC/ImageProcessingPipelines) repo will be required.  That package needs to be checked out to the `dc2/run2.1` branch:
+4a. If you are using the star-grid reference catalog, it will need to be ingested into the data repo, and a configuration from the [ImageProcessingPipelines](https://github.com/LSSTDESC/ImageProcessingPipelines) repo will be required.  That package needs to be checked out to the `dc2/run2.2` branch:
 ```
 $ git clone git@github.com:LSSTDESC/ImageProcessingPipelines.git
 $ cd ImageProcessingPipelines
-$ git checkout dc2/run2.1
+$ git checkout dc2/run2.2
 $ cd ..
 ```
 and then one can run the ingest script:
 ```
 $ ingestReferenceCatalog.py repo reference_catalog_v479028-i.txt --configfile ImageProcessingPipelines/config/DC2_run21_ingestRefConfig.py
 ```
-5. For analyzing Run2.1i sky exposures, one just needs to symlink the Run2.1i ref_cats folder:
+4b. For analyzing Run2.2i sky exposures, one just needs to symlink the Run2.2i `ref_cats` folder:
 ```
-$ ln -s /global/cscratch1/sd/descdm/DC2/Run2.1i/w_2019_19/ref_cats repo/ref_cats
+$ ln -s /global/cfs/cdirs/lsst/production/DC2_ImSim/Run2.2i/desc_dm_drp/v19.0.0-v1/ref_cats repo/
 ```
 6. Symlink the BF kernel data. The BF kernels derived using Craig's branch are in `/global/cscratch1/sd/jchiang8/desc/dev/bf_kernels_run2.1i/C04_kernels`:
 ```
-$ ln -s /global/cscratch1/sd/jchiang8/desc/dev/bf_kernels_run2.1i/C04_kernels repo/calibrations
+$ ln -s /global/cfs/cdirs/lsst/production/DC2_ImSim/Run2.2i/desc_dm_drp/v19.0.0-v1/calibrations repo/
 ```
-7. Running `processCcd.py`. 
+7. Run `processCcd.py`. 
 The `isr.doBrighterFatter` config can be used to enable or disable the correction:
 ```
 $ processCcd.py repo --rerun bf_test --id visit=479028 detector=93..94 --config isr.doBrighterFatter=True
