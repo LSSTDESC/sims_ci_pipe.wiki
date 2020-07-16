@@ -75,7 +75,7 @@ $ cd ..
 ```
 and then one can run the ingest script:
 ```
-$ ingestReferenceCatalog.py repo reference_catalog_v734193-i.txt --configfile ImageProcessingPipelines/config/DC2_run21_ingestRefConfig.py
+$ ingestReferenceCatalog.py repo reference_catalog_v479028-i.txt --configfile ImageProcessingPipelines/config/DC2_run21_ingestRefConfig.py
 ```
 5. For analyzing Run2.1i sky exposures, one just needs to symlink the Run2.1i ref_cats folder:
 ```
@@ -88,5 +88,5 @@ $ ln -s /global/cscratch1/sd/jchiang8/desc/dev/bf_kernels_run2.1i/C04_kernels re
 7. Running `processCcd.py`. 
 The `isr.doBrighterFatter` config can be used to enable or disable the correction:
 ```
-$ processCcd.py repo --rerun bf_test --id visit=734193 detector=93..94 --config isr.doBrighterFatter=True
+$ processCcd.py repo --rerun bf_test --id visit=479028 detector=93..94 --config isr.doBrighterFatter=True
 ```
