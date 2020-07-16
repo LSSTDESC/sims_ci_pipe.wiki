@@ -85,7 +85,7 @@ $ ingestReferenceCatalog.py repo reference_catalog_v479028-i.txt --configfile Im
 ```
 $ ln -s /global/cfs/cdirs/lsst/production/DC2_ImSim/Run2.2i/desc_dm_drp/v19.0.0-v1/ref_cats repo/
 ```
-6. Symlink the BF kernel data. The BF kernels derived using Craig's branch are in `/global/cscratch1/sd/jchiang8/desc/dev/bf_kernels_run2.1i/C04_kernels`:
+6. Symlink the brighter-fatter (BF) kernel data. The BF kernels derived using Craig's branch are in `/global/cfs/cdirs/lsst/production/DC2_ImSim/Run2.2i/desc_dm_drp/v19.0.0-v1/calibrations`
 ```
 $ ln -s /global/cfs/cdirs/lsst/production/DC2_ImSim/Run2.2i/desc_dm_drp/v19.0.0-v1/calibrations repo/
 ```
