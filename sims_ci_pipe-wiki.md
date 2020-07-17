@@ -19,19 +19,19 @@ setup lsst_sims
 ```
 * Install and set up imSim:
 ```
-$ git clone git@github.com:LSSTDESC/imSim.git
-$ cd imSim
-$ setup -r .
-$ scons
-$ cd ..
+git clone git@github.com:LSSTDESC/imSim.git
+cd imSim
+setup -r .
+scons
+cd ..
 ```
 * Clone this package, set it up, and build:
 ```
-$ git clone git@github.com:jchiang87/sims_ci_pipe.git
-$ cd sims_ci_pipe
-$ setup -r .
-$ scons
-$ cd ..
+git clone git@github.com:jchiang87/sims_ci_pipe.git
+cd sims_ci_pipe
+setup -r .
+scons
+cd ..
 ```
 ----
 
@@ -40,57 +40,57 @@ The [make_star_grid_instcat.py](../../bin.src/make_star_grid_instcat.py) script 
 
 You can do this using one of the instance catalogs shipped with `sims_ci_pipe`:
 ```
-$ make_star_grid_instcat.py sims_ci_pipe/data/instcats/phosim_cat_479028.txt --detectors 93 94 95
+make_star_grid_instcat.py sims_ci_pipe/data/instcats/phosim_cat_479028.txt --detectors 93 94 95
 ```
 This will generate catalogs for the three listed detectors (i.e., `R22_S10`, `R22_S11`, and `R22_S12`).  If the `--detectors` option is omitted, then catalogs covering all 189 detectors will be created.
 
 In this example, the script will generate a new instance catalog directory called `v479028-i_grid` that contains a `phosim_cat*.txt` and `star_grid*.txt` file.  One can then run `imsim.py` like this
 ```
-$ imsim.py v479028-i_grid/phosim_cat_479028.txt --sensors "R:2,2 S:1,1" --psf Atmospheric --outdir fits
+imsim.py v479028-i_grid/phosim_cat_479028.txt --sensors "R:2,2 S:1,1" --psf Atmospheric --outdir fits
 ```
 
 ----
 ## Running `processCcd.py` at NERSC on Run2.1i data
 0. Setup the `lsst_distrib` package for access to the full DM stack
 ```
-$ setup lsst_distrib
+setup lsst_distrib
 ```
 1. Create a data repo for the DM code to use:
 ```
-$ mkdir repo
-$ echo lsst.obs.lsst.imsim.ImsimMapper > repo/_mapper
+mkdir repo
+echo lsst.obs.lsst.imsim.ImsimMapper > repo/_mapper
 ```
 2. Ingest the `raw` image files:
 ```
-$ ingestImages.py repo fits/lsst_a*.fits
+ingestImages.py repo fits/lsst_a*.fits
 ```
 The second argument can be any glob string that provides a list of `raw` image files.
 
 3. Make a symlink to the Run2.2i `CALIB` folder:
 ```
-$ ln -s /global/cfs/cdirs/lsst/production/DC2_ImSim/Run2.2i/desc_dm_drp/v19.0.0-v1/CALIB repo/
+ln -s /global/cfs/cdirs/lsst/production/DC2_ImSim/Run2.2i/desc_dm_drp/v19.0.0-v1/CALIB repo/
 ```
 4a. If you are using the star-grid reference catalog, it will need to be ingested into the data repo, and a configuration from the [ImageProcessingPipelines](https://github.com/LSSTDESC/ImageProcessingPipelines) repo will be required.  That package needs to be checked out to the `dc2/run2.2` branch:
 ```
-$ git clone git@github.com:LSSTDESC/ImageProcessingPipelines.git
-$ cd ImageProcessingPipelines
-$ git checkout dc2/run2.2
-$ cd ..
+git clone git@github.com:LSSTDESC/ImageProcessingPipelines.git
+cd ImageProcessingPipelines
+git checkout dc2/run2.2
+cd ..
 ```
 and then one can run the ingest script:
 ```
-$ ingestReferenceCatalog.py repo reference_catalog_v479028-i.txt --configfile ImageProcessingPipelines/config/DC2_run21_ingestRefConfig.py
+ingestReferenceCatalog.py repo reference_catalog_v479028-i.txt --configfile ImageProcessingPipelines/config/DC2_run21_ingestRefConfig.py
 ```
 4b. For analyzing Run2.2i sky exposures, one just needs to symlink the Run2.2i `ref_cats` folder:
 ```
-$ ln -s /global/cfs/cdirs/lsst/production/DC2_ImSim/Run2.2i/desc_dm_drp/v19.0.0-v1/ref_cats repo/
+ln -s /global/cfs/cdirs/lsst/production/DC2_ImSim/Run2.2i/desc_dm_drp/v19.0.0-v1/ref_cats repo/
 ```
-6. Symlink the brighter-fatter (BF) kernel data. The BF kernels derived using Craig's branch are in `/global/cfs/cdirs/lsst/production/DC2_ImSim/Run2.2i/desc_dm_drp/v19.0.0-v1/calibrations`
+6. Symlink the brighter-fatter (BF) kernel data developed by [Craig Lage](@craiglagegit)
 ```
-$ ln -s /global/cfs/cdirs/lsst/production/DC2_ImSim/Run2.2i/desc_dm_drp/v19.0.0-v1/calibrations repo/
+ln -s /global/cfs/cdirs/lsst/production/DC2_ImSim/Run2.2i/desc_dm_drp/v19.0.0-v1/calibrations repo/
 ```
 7. Run `processCcd.py`. 
 The `isr.doBrighterFatter` config can be used to enable or disable the correction:
 ```
-$ processCcd.py repo --rerun bf_test --id visit=479028 detector=93..94 --config isr.doBrighterFatter=True
+processCcd.py repo --rerun bf_test --id visit=479028 detector=93..94 --config isr.doBrighterFatter=True
 ```
