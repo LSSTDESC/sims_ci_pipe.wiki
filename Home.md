@@ -48,30 +48,33 @@ imsim.py v479028-i_grid/phosim_cat_479028.txt --sensors "R:2,2 S:1,0" --psf Atmo
 imsim.py v479028-i_grid/phosim_cat_479028.txt --sensors "R:2,2 S:1,1" --psf Atmospheric --outdir fits
 imsim.py v479028-i_grid/phosim_cat_479028.txt --sensors "R:2,2 S:1,2" --psf Atmospheric --outdir fits
 ```
-Based on timing information from July 2020, each imSim run takes ~25 minutes on cori. To perform a faster run, you can turn off the silicon detector model (`--disable-sensor-model`) and/or switch to a Gaussian PSF (`--psf DoubleGaussian`).
+Based on timing information from July 2020, each imSim run takes ~25 minutes on cori. To perform a faster run (~1 min), you can turn off the silicon detector model (`--disable_sensor_model`) and switch to a Gaussian PSF (`--psf DoubleGaussian`).
 
 ----
 ## Running `processCcd.py` at NERSC on Run2.1i data
-0. Setup the `lsst_distrib` package for access to the full DM stack
+
+* Setup the `lsst_distrib` package for access to the full DM stack
 ```
 setup lsst_distrib
 ```
-1. Create a data repo for the DM code to use:
+* Create a data repo for the DM code to use:
 ```
 mkdir repo
 echo lsst.obs.lsst.imsim.ImsimMapper > repo/_mapper
 ```
-2. Ingest the `raw` image files:
+* Ingest the `raw` image files:
 ```
 ingestImages.py repo fits/lsst_a*.fits
 ```
 The second argument can be any glob string that provides a list of `raw` image files.
 
-3. Make a symlink to the Run2.2i `CALIB` folder:
+* Make a symlink to the Run2.2i `CALIB` folder:
 ```
 ln -s /global/cfs/cdirs/lsst/production/DC2_ImSim/Run2.2i/desc_dm_drp/v19.0.0-v1/CALIB repo/
 ```
-4a. If you are using the star-grid reference catalog, it will need to be ingested into the data repo, and a configuration from the [ImageProcessingPipelines](https://github.com/LSSTDESC/ImageProcessingPipelines) repo will be required.  That package needs to be checked out to the `dc2/run2.2` branch:
+* You now need to ingest the reference catalogs.
+
+If you are using the star-grid reference catalog, it will need to be ingested into the data repo, and a configuration from the [ImageProcessingPipelines](https://github.com/LSSTDESC/ImageProcessingPipelines) repo will be required.  That package needs to be checked out to the `dc2/run2.2` branch:
 ```
 git clone git@github.com:LSSTDESC/ImageProcessingPipelines.git
 cd ImageProcessingPipelines
@@ -80,18 +83,22 @@ cd ..
 ```
 and then one can run the ingest script:
 ```
-ingestReferenceCatalog.py repo reference_catalog_v479028-i.txt --configfile ImageProcessingPipelines/config/DC2_run21_ingestRefConfig.py
+ingestReferenceCatalog.py repo reference_catalog_v479028-i.txt --configfile ImageProcessingPipelines/config/DC2_run22_ingestRefConfig.py
 ```
-4b. For analyzing Run2.2i sky exposures, one just needs to symlink the Run2.2i `ref_cats` folder:
+If instead you are analyzing Run2.2i sky exposures, you just need to symlink the Run2.2i `ref_cats` folder:
 ```
 ln -s /global/cfs/cdirs/lsst/production/DC2_ImSim/Run2.2i/desc_dm_drp/v19.0.0-v1/ref_cats repo/
 ```
-6. Symlink the brighter-fatter (BF) kernel data developed by [Craig Lage](@craiglagegit)
+* Run `processCcd.py`. 
+```
+processCcd.py repo --rerun test --id visit=479028 detector=93..94
+```
+* Run with brighter-fatter (BF) kernel correction developed by [Craig Lage](@craiglagegit).
+Start by linking the brighter-fatter kernel data. Note, that this is out of date for the recent stack versions (i.e., `w_2020_24` that we are using above)
 ```
 ln -s /global/cfs/cdirs/lsst/production/DC2_ImSim/Run2.2i/desc_dm_drp/v19.0.0-v1/calibrations repo/
 ```
-7. Run `processCcd.py`. 
-The `isr.doBrighterFatter` config can be used to enable or disable the correction:
+The `isr.doBrighterFatter` config can be used to enable the correction:
 ```
 processCcd.py repo --rerun bf_test --id visit=479028 detector=93..94 --config isr.doBrighterFatter=True
 ```
