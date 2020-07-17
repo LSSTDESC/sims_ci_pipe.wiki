@@ -25,7 +25,7 @@ cd ..
 ```
 * Clone this package, set it up, and build:
 ```
-git clone git@github.com:jchiang87/sims_ci_pipe.git
+git clone git@github.com:LSSTDESC/sims_ci_pipe.git
 cd sims_ci_pipe
 setup -r .
 scons
