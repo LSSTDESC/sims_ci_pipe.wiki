@@ -50,7 +50,7 @@ imsim.py v479028-i_grid/phosim_cat_479028.txt --sensors "R:2,2 S:1,0" --psf Atmo
 imsim.py v479028-i_grid/phosim_cat_479028.txt --sensors "R:2,2 S:1,1" --psf Atmospheric --outdir fits
 imsim.py v479028-i_grid/phosim_cat_479028.txt --sensors "R:2,2 S:1,2" --psf Atmospheric --outdir fits
 ```
-Based on timing information from July 2020, each imSim run takes ~20 minutes on cori. To perform a faster run, you can turn off the silicon detector model (`--disable-sensor-model`) and/or switch to a Gaussian PSF (`--psf DoubleGaussian`).
+Based on timing information from July 2020, each imSim run takes ~25 minutes on cori. To perform a faster run, you can turn off the silicon detector model (`--disable-sensor-model`) and/or switch to a Gaussian PSF (`--psf DoubleGaussian`).
 
 ----
 ## Running `processCcd.py` at NERSC on Run2.1i data
