@@ -1,5 +1,3 @@
-Welcome to the sims_ci_pipe wiki!
-
 ## Setting up and running this code
 These are instructions for running this code at NERSC.
 * Set up a sims distribution.  This is most easily accomplished using one of the cvmfs distributions available at NERSC.  A bash setup script to use `w_2020_24` would contain
