@@ -31,6 +31,8 @@ setup -r .
 scons
 cd ..
 ```
+* Note that you only need to build imSim and sims_ci_pipe once, but you will need to repeat the `setup -r .` to setup the environment for each new shell.
+
 ----
 
 ## Generating star-grid instance and reference catalogs and running `imsim.py`
