@@ -46,8 +46,11 @@ This will generate catalogs for the three listed detectors (i.e., `R22_S10`, `R2
 
 In this example, the script will generate a new instance catalog directory called `v479028-i_grid` that contains a `phosim_cat*.txt` and `star_grid*.txt` file.  One can then run `imsim.py` like this
 ```
+imsim.py v479028-i_grid/phosim_cat_479028.txt --sensors "R:2,2 S:1,0" --psf Atmospheric --outdir fits
 imsim.py v479028-i_grid/phosim_cat_479028.txt --sensors "R:2,2 S:1,1" --psf Atmospheric --outdir fits
+imsim.py v479028-i_grid/phosim_cat_479028.txt --sensors "R:2,2 S:1,2" --psf Atmospheric --outdir fits
 ```
+Based on timing information from July 2020, each imSim run takes ~20 minutes on cori. To perform a faster run, you can turn off the silicon detector model (`--disable-sensor-model`) and/or switch to a Gaussian PSF (`--psf DoubleGaussian`).
 
 ----
 ## Running `processCcd.py` at NERSC on Run2.1i data
