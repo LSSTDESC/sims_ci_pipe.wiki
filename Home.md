@@ -2,7 +2,6 @@
 These are instructions for running this code at NERSC.
 * Set up a sims distribution.  This is most easily accomplished using one of the cvmfs distributions available at NERSC.  A bash setup script to use `w_2020_24` would contain
 ```
-module load gcc/6.1.0
 # Use the /cvmfs distribution from IN2P3
 LSST_DISTRIB=/cvmfs/sw.lsst.eu/linux-x86_64/lsst_distrib/w_2020_24
 LSST_SIMS=/cvmfs/sw.lsst.eu/linux-x86_64/lsst_sims/sims_w_2020_24
